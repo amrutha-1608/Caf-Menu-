@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Cozy Corner Café</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ---- COLOR PALETTE (CSS Variables) ---- */
+        :root {
+            --color-sage-green: #C8D8C0;
+            --color-espresso: #3B2F2F;
+            --color-ivory: #F8F4E3;
+            --color-caramel-gold: #C49A6C;
+            --color-dusty-rose: #D8A48F;
+            --color-charcoal: #2E2E2E;
+            --color-cream-white: #FAF6F0;
+        }
+        /* --------------------------*/
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            line-height: 1.6;
+            background-color: var(--color-sage-green); /* Main page background */
+            color: var(--color-charcoal);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- Header/Navigation --- */
+        header {
+            background-color: var(--color-espresso);
+            color: var(--color-cream-white);
+            padding: 15px 0;
+            z-index: 1000;
+        }
+        
+        .main-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .main-nav a {
+            color: var(--color-cream-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .main-nav a:hover {
+            color: var(--color-dusty-rose);
+        }
+
+        /* --- Hero Section (COMBINED STYLING) --- */
+        .hero-section {
+            /* Applied gradient and centered style from the liked example */
+            background: linear-gradient(to bottom right, #3e2723, #6d4c41, #a1887f);
+            height: 45vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-cream-white);
+            position: relative;
+        }
+        
+        .hero-content {
+            z-index: 10;
+        }
+
+        /* Styling for the Tagline */
+        .hero-content .tagline {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-content .btn {
+            font-size: 1.1em;
+            padding: 12px 25px;
+            background-color: var(--color-caramel-gold);
+            color: var(--color-cream-white);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.3s;
+        }
+
+        .hero-content .btn:hover {
+            background-color: var(--color-dusty-rose);
+            transform: scale(1.05);
+        }
+
+        /* --- MAIN CONTENT LAYOUT --- */
+        .main-layout {
+            display: flex;
+            max-width: 1400px;
+            margin: 2rem auto;
+            gap: 30px;
+            align-items: flex-start;
+        }
+        
+        .menu-section {
+            flex: 3;
+            padding: 1.5rem;
+            background-color: var(--color-cream-white);
+            border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(59, 47, 47, 0.1);
+        }
+        
+        .reviews-section-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* --- STICKY ORDER SIDEBAR (Your Order) --- */
+        #cart-summary {
+            background-color: var(--color-ivory);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 30px;
+            width: 100%;
+        }
+        
+        #cart-summary h3 {
+            color: var(--color-espresso);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            border-bottom: 1px solid var(--color-dusty-rose);
+            padding-bottom: 8px;
+        }
+        
+        #cart-items-display {
+            min-height: 50px;
+            margin-bottom: 10px;
+        }
+
+        /* Styling for items within the sidebar */
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9em;
+            padding: 5px 0;
+            color: var(--color-charcoal);
+        }
+
+        .summary-item .remove-btn {
+            background: none;
+            border: 1px solid var(--color-dusty-rose);
+            color: var(--color-dusty-rose);
+            padding: 2px 6px;
+            font-size: 0.7em;
+            margin-left: 10px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .summary-item .remove-btn:hover {
+            background-color: var(--color-dusty-rose);
+            color: white;
+        }
+
+        .subtotal, .total-amount {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 10px;
+            margin-top: 10px;
+            border-top: 1px dashed #ccc;
+            font-weight: 600;
+        }
+
+        /* --- Menu Card Refinements --- */
+        .menu-card {
+            background-color: var(--color-ivory);
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 2px 6px rgba(59, 47, 47, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .item-name {
+            font-size: 1.5rem;
+            color: var(--color-espresso);
+            margin: 0 0 5px 0;
+        }
+        
+        .rating-price-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .item-rating {
+            font-size: 0.9em;
+            color: gold;
+        }
+        
+        .item-rating span {
+             color: var(--color-charcoal);
+             font-weight: 400;
+             margin-left: 5px;
+        }
+
+        .item-price {
+            font-size: 1.4rem;
+            color: var(--color-caramel-gold);
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .item-description {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .quantity-control {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        .quantity-control button {
+            background-color: var(--color-dusty-rose);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .item-qty-input {
+            width: 40px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 5px;
+        }
+
+        .add-to-cart {
+            width: auto;
+            padding: 8px 15px;
+            margin-left: auto;
+            display: block;
+            font-size: 1em;
+            text-align: center;
+            background-color: var(--color-caramel-gold);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        /* --- General Menu Styles --- */
+        .section-title {
+            text-align: left;
+            font-size: 2.2em;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--color-caramel-gold);
+            padding-left: 10px;
+            display: block;
+        }
+        
+        .category-title {
+            font-size: 1.6em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            cursor: pointer;
+            color: var(--color-espresso);
+        }
+
+        /* FIX 1: Default Hidden and 3 Columns */
+        .menu-grid {
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding-top: 10px;
+        }
+        
+        .menu-grid.active {
+            display: grid;
+        }
+        
+        /* --- Order Confirmation Pop-up Styling (ADDED) --- */
+        #order-confirmation {
+            position: fixed; /* Fixed position relative to viewport */
+            top: 50%; /* Center vertically */
+            left: 50%; /* Center horizontally */
+            transform: translate(-50%, -50%); /* Adjust for true centering */
+            background-color: var(--color-espresso);
+            color: var(--color-cream-white);
+            padding: 40px 60px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            z-index: 2000; /* Ensure it is above all other content */
+            display: none; /* Initially hidden */
+            max-width: 90%;
+            border: 5px solid var(--color-caramel-gold);
+            animation: fadeInOut 3s ease-in-out forwards;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* --- Reviews Section --- */
+        .reviews-section h2 {
+            color: var(--color-caramel-gold);
+            font-size: 1.5em;
+        }
+
+        /* Form styling for reviews */
+        .review-form .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .review-form .form-group input[type="text"], 
+        .review-form .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .star-rating {
+            direction: rtl;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .star-rating input[type="radio"] {
+            display: none;
+        }
+        .star-rating label {
+            font-size: 1.5rem;
+            color: #ddd;
+            cursor: pointer;
+            padding: 0 2px;
+            transition: color 0.2s;
+            line-height: 1;
+            display: inline-block;
+        }
+        .star-rating input[type="radio"]:checked ~ label {
+            color: gold;
+        }
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: #ffcc00;
+        }
+        .hidden {
+            display: none;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--color-espresso);
+            color: var(--color-cream-white);
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        /* Media Queries */
+        @media (max-width: 1024px) {
+            .main-layout {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .reviews-section-container {
+                flex-direction: column-reverse;
+                width: 100%;
+            }
+            #cart-summary {
+                position: static;
+                width: 100%;
+            }
+            .hero-content .tagline {
+                font-size: 1.5rem;
+            }
+        }
+        @media (max-width: 600px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .rating-price-line {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .item-price {
+                margin-top: 5px;
+            }
+            .hero-content .tagline {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="order-confirmation">
+        <p style="font-size: 1.5em; margin-bottom: 10px;">Thank you for ordering!</p>
+        <p>Your order is being prepared. Enjoy your Cozy Corner delights! 😊</p>
+    </div>
+
+    <header>
+        <div class="container main-header-content">
+            <h1 class="logo">The Cozy Corner Café</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#reviews">Feedback</a></li>
+                    <li><a href="#">About Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <p class="tagline">
+                More Than a Café, It's Your Corner.
+            </p>
+            <a href="#menu" class="btn">Explore Our Menu</a>
+        </div>
+    </section>
+
+    <div class="container main-layout">
+        
+        <section id="menu" class="menu-section">
+            <h2 class="section-title">Our Handcrafted Delights</h2>
+
+            <div class="menu-category">
+                <h3 class="category-title" data-target="coffee-grid">☕ Coffee</h3>
+                <div class="menu-grid" id="coffee-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Espresso.jpg" alt="Espresso" class="product-img">
+                            <h4 class="item-name">Espresso</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.2">★★★★☆ <span>(4.2)</span></div>
+                                <p class="item-price" data-price="120">₹120</p>
+                            </div>
+                            <p class="item-description">A rich, concentrated single shot of premium roast.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="CF1">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Americano.jpg" alt="Americano" class="product-img">
+                            <h4 class="item-name">Americano</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.0">★★★★☆ <span>(4.0)</span></div>
+                                <p class="item-price" data-price="140">₹140</p>
+                            </div>
+                            <p class="item-description">Espresso diluted with hot water for a smooth finish.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="CF2">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Latte.jpg" alt="Latte" class="product-img">
+                            <h4 class="item-name">Classic Latte</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.8">★★★★★ <span>(4.8)</span></div>
+                                <p class="item-price" data-price="180">₹180</p>
+                            </div>
+                            <p class="item-description">Smooth espresso combined with steamed milk.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="CF3">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Cappuccino.jpg" alt="Cappuccino" class="product-img">
+                            <h4 class="item-name">Cappuccino</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.7">★★★★★ <span>(4.7)</span></div>
+                                <p class="item-price" data-price="190">₹190</p>
+                            </div>
+                            <p class="item-description">Balanced espresso with thick, frothy milk foam.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="CF4">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Mocha.jpg" alt="Mocha" class="product-img">
+                            <h4 class="item-name">Chocolate Mocha</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.6">★★★★★ <span>(4.6)</span></div>
+                                <p class="item-price" data-price="220">₹220</p>
+                            </div>
+                            <p class="item-description">Espresso, steamed milk, and rich dark chocolate syrup.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="CF5">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Flat_White.jpg" alt="Flat White" class="product-img">
+                            <h4 class="item-name">Flat White</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.3">★★★★☆ <span>(4.3)</span></div>
+                                <p class="item-price" data-price="200">₹200</p>
+                            </div>
+                            <p class="item-description">A smaller, stronger coffee with silky microfoam.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="CF6">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Iced_Caramel_Macchiato.jpg" alt="Iced Caramel Macchiato" class="product-img">
+                            <h4 class="item-name">Iced Caramel Macchiato</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.9">★★★★★ <span>(4.9)</span></div>
+                                <p class="item-price" data-price="250">₹250</p>
+                            </div>
+                            <p class="item-description">Vanilla syrup, milk, espresso, and caramel drizzle over ice.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="CF7">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Pour_Over_Filter_Coffee.jpg" alt="Pour Over Filter Coffee" class="product-img">
+                            <h4 class="item-name">Pour Over Filter Coffee</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.5">★★★★★ <span>(4.5)</span></div>
+                                <p class="item-price" data-price="180">₹180</p>
+                            </div>
+                            <p class="item-description">Single-origin beans brewed to perfection.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="CF8">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                 <h3 class="category-title" data-target="biscuits-grid">🍪 Biscuits</h3>
+                <div class="menu-grid" id="biscuits-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Buttery_Shortbread.jpg" alt="Buttery Shortbread" class="product-img">
+                            <h4 class="item-name">Buttery Shortbread</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.4">★★★★☆ <span>(4.4)</span></div>
+                                <p class="item-price" data-price="80">₹80</p>
+                            </div>
+                            <p class="item-description">Classic Scottish shortbread, simple and delicious.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="BS1">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Almond_Biscotti.jpg" alt="Almond Biscotti" class="product-img">
+                            <h4 class="item-name">Almond Biscotti</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.1">★★★★☆ <span>(4.1)</span></div>
+                                <p class="item-price" data-price="120">₹120</p>
+                            </div>
+                            <p class="item-description">Crunchy Italian biscuit, perfect for dipping.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="BS2">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Jumbo_Oatmeal_Raisin_Cookie.jpg" alt="Jumbo Oatmeal Raisin Cookie" class="product-img">
+                            <h4 class="item-name">Jumbo Oatmeal Raisin Cookie</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.8">★★★★★ <span>(4.8)</span></div>
+                                <p class="item-price" data-price="140">₹140</p>
+                            </div>
+                            <p class="item-description">Chewy, large cookie with oats and sweet raisins.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="BS3">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Classic_Chocolate_Chip_Cookie.jpg" alt="Classic Chocolate Chip Cookie" class="product-img">
+                            <h4 class="item-name">Classic Chocolate Chip Cookie</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.9">★★★★★ <span>(4.9)</span></div>
+                                <p class="item-price" data-price="110">₹110</p>
+                            </div>
+                            <p class="item-description">Warm, gooey, and loaded with milk chocolate chips.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="BS4">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Gluten_Free_Ginger_Snaps.jpg" alt="Gluten Free Ginger Snaps" class="product-img">
+                            <h4 class="item-name">Gluten-Free Ginger Snaps</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.3">★★★★☆ <span>(4.3)</span></div>
+                                <p class="item-price" data-price="100">₹100</p>
+                            </div>
+                            <p class="item-description">Crispy, spicy snaps for a fiery bite.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="BS5">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Peanut_Butter_Cookies.jpg" alt="Peanut Butter Cookies" class="product-img">
+                            <h4 class="item-name">Peanut Butter Cookies</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.6">★★★★★ <span>(4.6)</span></div>
+                                <p class="item-price" data-price="110">₹110</p>
+                            </div>
+                            <p class="item-description">Criss-cross cookies with a rich peanut butter flavor.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="BS6">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Double_Fudge_Brownie_Bites.jpg" alt="Double Fudge Brownie Bites" class="product-img">
+                            <h4 class="item-name">Double Fudge Brownie Bites</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.7">★★★★★ <span>(4.7)</span></div>
+                                <p class="item-price" data-price="160">₹160</p>
+                            </div>
+                            <p class="item-description">Intensely rich and dense chocolate brownie pieces.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="BS7">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Vanilla_Macarons.jpg" alt="Vanilla Macarons" class="product-img">
+                            <h4 class="item-name">Vanilla Macarons</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.5">★★★★★ <span>(4.5)</span></div>
+                                <p class="item-price" data-price="180">₹180</p>
+                            </div>
+                            <p class="item-description">Delicate almond meringue with sweet vanilla cream (2 pieces).</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="BS8">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                 <h3 class="category-title" data-target="sandwiches-grid">🥪 Sandwiches & Light Bites</h3>
+                <div class="menu-grid" id="sandwiches-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Grilled_Veggie_Panini.jpg" alt="Grilled Veggie Panini" class="product-img">
+                            <h4 class="item-name">Grilled Veggie Panini</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.5">★★★★★ <span>(4.5)</span></div>
+                                <p class="item-price" data-price="280">₹280</p>
+                            </div>
+                            <p class="item-description">Roasted vegetables and mozzarella pressed on focaccia.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="SW1">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Chicken_Mayo_Sandwich.jpg" alt="Chicken Mayo Sandwich" class="product-img">
+                            <h4 class="item-name">Chicken Mayo Sandwich</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.1">★★★★☆ <span>(4.1)</span></div>
+                                <p class="item-price" data-price="250">₹250</p>
+                            </div>
+                            <p class="item-description">Classic creamy chicken salad on whole wheat bread.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="SW2">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Egg_Spinach_Wrap.jpg" alt="Egg & Spinach Wrap" class="product-img">
+                            <h4 class="item-name">Egg & Spinach Wrap</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.3">★★★★☆ <span>(4.3)</span></div>
+                                <p class="item-price" data-price="230">₹230</p>
+                            </div>
+                            <p class="item-description">Scrambled egg, fresh spinach, and mild cheddar in a warm wrap.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="SW3">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Avocado_Toast.jpg" alt="Avocado Toast" class="product-img">
+                            <h4 class="item-name">Avocado Toast</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.7">★★★★★ <span>(4.7)</span></div>
+                                <p class="item-price" data-price="260">₹260</p>
+                            </div>
+                            <p class="item-description">Mashed avocado, red pepper flakes, and sea salt on toasted artisan bread.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="SW4">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Cheese_Tomato_Toastie.jpg" alt="Cheese Tomato Toastie" class="product-img">
+                            <h4 class="item-name">Cheese & Tomato Toastie</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.2">★★★★☆ <span>(4.2)</span></div>
+                                <p class="item-price" data-price="220">₹220</p>
+                            </div>
+                            <p class="item-description">Grilled classic with melting cheddar and fresh tomato slices.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="SW5">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Club_Sandwich.jpg" alt="Classic Club Sandwich" class="product-img">
+                            <h4 class="item-name">Classic Club Sandwich</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.9">★★★★★ <span>(4.9)</span></div>
+                                <p class="item-price" data-price="320">₹320</p>
+                            </div>
+                            <p class="item-description">Triple-decker with turkey, bacon, lettuce, and tomato.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="SW6">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Paneer_Tikka_Wrap.jpg" alt="Paneer Tikka Wrap" class="product-img">
+                            <h4 class="item-name">Paneer Tikka Wrap</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.6">★★★★★ <span>(4.6)</span></div>
+                                <p class="item-price" data-price="270">₹270</p>
+                            </div>
+                            <p class="item-description">Spiced Indian cheese and vegetables in a soft tortilla wrap.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="SW7">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Mushroom_Cheese_Panini.jpg" alt="Mushroom Cheese Panini" class="product-img">
+                            <h4 class="item-name">Mushroom & Cheese Panini</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.7">★★★★★ <span>(4.7)</span></div>
+                                <p class="item-price" data-price="290">₹290</p>
+                            </div>
+                            <p class="item-description">Sautéed mushrooms and provolone cheese, perfectly grilled.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="SW8">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                 <h3 class="category-title" data-target="drinks-grid">🍵 Specialty Drinks</h3>
+                <div class="menu-grid" id="drinks-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Rose_Latte.jpg" alt="Rose Latte" class="product-img">
+                            <h4 class="item-name">Rose Latte</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.7">★★★★★ <span>(4.7)</span></div>
+                                <p class="item-price" data-price="240">₹240</p>
+                            </div>
+                            <p class="item-description">Floral rose syrup blended with creamy milk and espresso.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DR1">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Coconut_Mocha.jpg" alt="Coconut Mocha" class="product-img">
+                            <h4 class="item-name">Coconut Mocha</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.5">★★★★★ <span>(4.5)</span></div>
+                                <p class="item-price" data-price="280">₹280</p>
+                            </div>
+                            <p class="item-description">A tropical twist on the classic mocha, made with coconut milk.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DR2">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Honey_Lemon_Tea.jpg" alt="Honey Lemon Tea" class="product-img">
+                            <h4 class="item-name">Honey Lemon Tea</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.3">★★★★☆ <span>(4.3)</span></div>
+                                <p class="item-price" data-price="150">₹150</p>
+                            </div>
+                            <p class="item-description">Soothing black tea with fresh lemon and local honey.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DR3">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Matcha_Latte.jpg" alt="Matcha Latte" class="product-img">
+                            <h4 class="item-name">Matcha Latte</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.5">★★★★★ <span>(4.5)</span></div>
+                                <p class="item-price" data-price="260">₹260</p>
+                            </div>
+                            <p class="item-description">Vibrant Japanese green tea whisked into creamy milk.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DR4">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Iced_Strawberry_Latte.jpg" alt="Iced Strawberry Latte" class="product-img">
+                            <h4 class="item-name">Iced Strawberry Latte</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.9">★★★★★ <span>(4.9)</span></div>
+                                <p class="item-price" data-price="290">₹290</p>
+                            </div>
+                            <p class="item-description">Sweet strawberry puree layered with cold milk and espresso.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DR5">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Spiced_Chai_Latte.jpg" alt="Spiced Chai Latte" class="product-img">
+                            <h4 class="item-name">Spiced Chai Latte</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.6">★★★★★ <span>(4.6)</span></div>
+                                <p class="item-price" data-price="200">₹200</p>
+                            </div>
+                            <p class="item-description">Black tea infused with aromatic spices and steamed milk.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DR6">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Peach_Iced_Tea.jpg" alt="Peach Iced Tea" class="product-img">
+                            <h4 class="item-name">Peach Iced Tea</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.2">★★★★☆ <span>(4.2)</span></div>
+                                <p class="item-price" data-price="170">₹170</p>
+                            </div>
+                            <p class="item-description">Refreshing black tea infused with sweet peach flavor.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DR7">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Pumpkin_Spice_Latte.jpg" alt="Pumpkin Spice Latte" class="product-img">
+                            <h4 class="item-name">Pumpkin Spice Latte</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.7">★★★★★ <span>(4.7)</span></div>
+                                <p class="item-price" data-price="290">₹290</p>
+                            </div>
+                            <p class="item-description">Seasonal favorite with pumpkin, cinnamon, and nutmeg.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DR8">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3 class="category-title" data-target="desserts-grid">🍰 Desserts</h3>
+                <div class="menu-grid" id="desserts-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/New_York_Cheesecake.jpg" alt="New York Cheesecake" class="product-img">
+                            <h4 class="item-name">New York Cheesecake</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.9">★★★★★ <span>(4.9)</span></div>
+                                <p class="item-price" data-price="280">₹280</p>
+                            </div>
+                            <p class="item-description">Rich, dense, and creamy cheesecake on a graham crust.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DS1">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Double_Chocolate_Lava_Cake.jpg" alt="Double Chocolate Lava Cake" class="product-img">
+                            <h4 class="item-name">Double Chocolate Lava Cake</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.8">★★★★★ <span>(4.8)</span></div>
+                                <p class="item-price" data-price="310">₹310</p>
+                            </div>
+                            <p class="item-description">Warm cake with a molten chocolate center.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DS2">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Red_Velvet_Layer_Cake.jpg" alt="Red Velvet Layer Cake" class="product-img">
+                            <h4 class="item-name">Red Velvet Layer Cake</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.6">★★★★★ <span>(4.6)</span></div>
+                                <p class="item-price" data-price="300">₹300</p>
+                            </div>
+                            <p class="item-description">Moist cake with a hint of cocoa, topped with cream cheese frosting.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DS3">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Carrot_Walnut_Cake.jpg" alt="Carrot Walnut Cake" class="product-img">
+                            <h4 class="item-name">Carrot Walnut Cake</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.5">★★★★★ <span>(4.5)</span></div>
+                                <p class="item-price" data-price="270">₹270</p>
+                            </div>
+                            <p class="item-description">Spiced cake loaded with carrots and walnuts, covered in icing.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DS4">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Key_Lime_Tart.jpg" alt="Key Lime Tart" class="product-img">
+                            <h4 class="item-name">Key Lime Tart</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.7">★★★★★ <span>(4.7)</span></div>
+                                <p class="item-price" data-price="250">₹250</p>
+                            </div>
+                            <p class="item-description">Tangy, sweet key lime filling in a crisp pastry shell.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DS5">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Vegan_Chocolate_Avocado_Mousse.jpg" alt="Vegan Chocolate Avocado Mousse" class="product-img">
+                            <h4 class="item-name">Vegan Chocolate Avocado Mousse</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.4">★★★★☆ <span>(4.4)</span></div>
+                                <p class="item-price" data-price="240">₹240</p>
+                            </div>
+                            <p class="item-description">Decadent, dairy-free chocolate mousse with a silky texture.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DS6">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Tiramisu_Cup.jpg" alt="Tiramisu Cup" class="product-img">
+                            <h4 class="item-name">Tiramisu Cup</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.9">★★★★★ <span>(4.9)</span></div>
+                                <p class="item-price" data-price="330">₹330</p>
+                            </div>
+                            <p class="item-description">Layers of coffee-soaked ladyfingers and mascarpone cream.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DS7">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-content">
+                            <img src="images/Apple_Crumble_Pie_Slice.jpg" alt="Apple Crumble Pie Slice" class="product-img">
+                            <h4 class="item-name">Apple Crumble Pie Slice</h4>
+                            <div class="rating-price-line">
+                                <div class="item-rating" data-rating="4.5">★★★★★ <span>(4.5)</span></div>
+                                <p class="item-price" data-price="260">₹260</p>
+                            </div>
+                            <p class="item-description">Warm apple filling beneath a buttery, oat crumble topping.</p>
+                        </div>
+                        <div class="menu-card-controls">
+                            <div class="quantity-control">
+                                <button class="qty-btn minus-btn">-</button>
+                                <input type="number" class="item-qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn plus-btn">+</button>
+                            </div>
+                            <button class="btn add-to-cart" data-item-id="DS8">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="reviews-section-container">
+            
+            <section id="cart-summary">
+                <h3>Your Order <span role="img" aria-label="Shopping Cart">🛒</span></h3>
+                
+                <div id="cart-items-display">
+                    <p style="text-align: center; color:#666;">Your cart is currently empty.</p>
+                </div>
+                
+                <div class="subtotal">
+                    <span>Total Items:</span>
+                    <span><span id="cart-count">0</span></span>
+                </div>
+                
+                <div class="total-amount">
+                    <span>Subtotal:</span>
+                    <span id="summary-total-display">₹0.00</span>
+                </div>
+                
+                <button id="place-order-btn-summary" class="btn" style="width: 100%; margin-top: 15px;" disabled>Proceed to Checkout</button>
+            </section>
+            
+            <section id="reviews" class="reviews-section">
+                <h2>Customer Feedback</h2>
+                <div id="feedback-content">
+                    <p style="text-align: center; color:#666;">No feedback yet. Be the first!</p>
+                </div>
+
+                <h3 class="form-title" style="font-size: 1.2em; color:var(--color-espresso); border-left:none; text-align: center;">Submit Review</h3>
+                <form id="review-form" class="review-form" style="background: none; padding: 10px 0;">
+                    <div class="form-group">
+                        <label for="reviewer-name">Name <span class="required">*</span></label>
+                        <input type="text" id="reviewer-name" required>
+                    </div>
+
+                    <div class="form-group rating-group">
+                        <label>5-Star Rating <span class="required">*</span></label>
+                        <div class="star-rating">
+                            <input type="radio" id="star5" name="rating" value="5" required><label for="star5" title="5 stars">★</label>
+                            <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 stars">★</label>
+                            <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 stars">★</label>
+                            <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 stars">★</label>
+                            <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 star">★</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="review-text">Your Review <span class="required">*</span></label>
+                        <textarea id="review-text" rows="3" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn submit-btn" style="width: 100%;">Submit Review</button>
+                    <p id="submission-message" class="hidden"></p>
+                </form>
+            </section>
+        </div>
+    </div>
+    <footer>
+        <div class="container">
+            © 2025 The Cozy Corner Café | Brewed with ❤️ and care
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Cart and Order State ---
+            const cart = [];
+            const CURRENCY_SYMBOL = '₹';
+            
+            // Elements for Order Summary Sidebar
+            const summaryTotalDisplay = document.getElementById('summary-total-display');
+            const cartCountElement = document.getElementById('cart-count');
+            const cartItemsDisplay = document.getElementById('cart-items-display');
+            const placeOrderButtonSummary = document.getElementById('place-order-btn-summary');
+            const orderConfirmation = document.getElementById('order-confirmation');
+            const categoryTitles = document.querySelectorAll('.category-title');
+            
+            // --- Global Utility Functions ---
+
+            const calculateTotal = () => {
+                return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            };
+            
+            const handleRemoveItem = (itemId) => {
+                const itemIndex = cart.findIndex(item => item.id === itemId);
+                if (itemIndex > -1) {
+                    cart.splice(itemIndex, 1);
+                    console.log(`Removed item ID: ${itemId}`);
+                    updateCartDisplay();
+                }
+            };
+
+            const renderCartItems = () => {
+                cartItemsDisplay.innerHTML = ''; // Clear existing list
+                
+                if (cart.length === 0) {
+                    cartItemsDisplay.innerHTML = '<p style="text-align: center; color:#666;">Your cart is currently empty.</p>';
+                    return;
+                }
+
+                cart.forEach(item => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'summary-item';
+                    itemDiv.innerHTML = `
+                        <div class="item-name-qty">
+                            <span style="color: var(--color-espresso);">${item.quantity} x ${item.name}</span>
+                        </div>
+                        <div class="item-price-remove">
+                            <span style="font-weight: 600;">${CURRENCY_SYMBOL}${(item.price * item.quantity).toFixed(2)}</span>
+                            <button class="remove-btn" data-item-id="${item.id}">X</button>
+                        </div>
+                    `;
+                    cartItemsDisplay.appendChild(itemDiv);
+                });
+                
+                // Attach remove handlers
+                document.querySelectorAll('#cart-items-display .remove-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const itemId = e.target.dataset.itemId;
+                        handleRemoveItem(itemId);
+                    });
+                });
+            };
+
+
+            const updateCartDisplay = () => {
+                const total = calculateTotal();
+                const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+                
+                cartCountElement.textContent = count;
+                summaryTotalDisplay.textContent = `${CURRENCY_SYMBOL}${total.toFixed(2)}`;
+                
+                renderCartItems();
+
+                // Enable/Disable Checkout
+                placeOrderButtonSummary.disabled = cart.length === 0;
+            };
+            
+            // --- Quantity Control Logic ---
+            
+            document.querySelectorAll('.minus-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const input = button.nextElementSibling;
+                    let currentValue = parseInt(input.value);
+                    if (currentValue > 1) {
+                        input.value = currentValue - 1;
+                    }
+                });
+            });
+
+            document.querySelectorAll('.plus-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const input = button.previousElementSibling;
+                    let currentValue = parseInt(input.value);
+                    input.value = currentValue + 1;
+                });
+            });
+
+            // --- Menu Toggle Logic (Working Correctly) ---
+            categoryTitles.forEach(title => {
+                title.addEventListener('click', (event) => {
+                    const targetId = event.target.dataset.target;
+                    const targetGrid = document.getElementById(targetId);
+
+                    if (targetGrid) {
+                        targetGrid.classList.toggle('active');
+
+                        // Collapse other open menus
+                        document.querySelectorAll('.menu-grid').forEach(grid => {
+                            if (grid.id !== targetId && grid.classList.contains('active')) {
+                                grid.classList.remove('active');
+                            }
+                        });
+                    }
+                });
+            });
+
+            // --- 1. Add to Cart Logic ---
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', () => {
+                    const card = button.closest('.menu-card');
+                    const quantity = parseInt(card.querySelector('.item-qty-input').value);
+                    const itemId = button.dataset.itemId;
+                    const itemPrice = parseFloat(card.querySelector('.item-price').dataset.price);
+                    const itemName = card.querySelector('.item-name').textContent;
+                    
+                    if (quantity < 1) {
+                        alert("Please select at least 1 item to add to the cart.");
+                        return;
+                    }
+
+                    const existingItemIndex = cart.findIndex(item => item.id === itemId);
+
+                    if (existingItemIndex !== -1) {
+                        cart[existingItemIndex].quantity += quantity;
+                    } else {
+                        cart.push({
+                            id: itemId,
+                            name: itemName,
+                            price: itemPrice,
+                            quantity: quantity
+                        });
+                    }
+
+                    console.log(`Added ${quantity} x ${itemName}.`);
+                    
+                    updateCartDisplay();
+                    
+                    // Reset quantity selector to 1 after adding
+                    card.querySelector('.item-qty-input').value = 1;
+
+                    // Visual feedback
+                    button.textContent = 'Added!';
+                    button.disabled = true;
+
+                    setTimeout(() => {
+                        button.textContent = 'Add to Order';
+                        button.disabled = false;
+                    }, 1000);
+                });
+            });
+            
+            // --- 2. Place Order Logic ---
+            const handlePlaceOrder = () => {
+                if (cart.length === 0) {
+                    alert("Your cart is empty! Please add some items before ordering.");
+                    return;
+                    
+                }
+                
+                const total = calculateTotal().toFixed(2);
+
+                console.log("--- FINAL ORDER PLACED ---");
+                console.log("Items:", cart);
+                console.log(`Total Amount: ${CURRENCY_SYMBOL}${total}`);
+                console.log("--------------------------");
+
+                // Show the confirmation pop-up
+                orderConfirmation.style.display = 'block';
+
+                // Clear the cart
+                cart.length = 0;
+                updateCartDisplay();
+                
+                // Hide the confirmation pop-up after 3 seconds
+                setTimeout(() => {
+                    orderConfirmation.style.display = 'none';
+                }, 3000);
+            };
+
+            placeOrderButtonSummary.addEventListener('click', handlePlaceOrder);
+
+            // --- 3. Review Submission Logic (Unchanged) ---
+            const reviewForm = document.getElementById('review-form');
+            const submissionMessage = document.getElementById('submission-message');
+            const nameInput = document.getElementById('reviewer-name');
+            const ratingInputs = document.querySelectorAll('#reviews .star-rating input[name="rating"]');
+            const reviewTextarea = document.getElementById('review-text');
+
+            const handleSubmitReview = (event) => {
+                event.preventDefault();
+
+                let isRatingSelected = Array.from(ratingInputs).some(radio => radio.checked);
+
+                if (!nameInput.value.trim() || !reviewTextarea.value.trim() || !isRatingSelected) {
+                    alert("Please fill in all required fields (Name, Rating, and Review Text) before submitting.");
+                    return;
+                }
+
+                const name = nameInput.value.trim();
+                const rating = document.querySelector('#reviews .star-rating input[name="rating"]:checked').value;
+
+                console.log("--- Review Submission Data ---");
+                console.log(`Name: ${name}`);
+                console.log(`Rating: ${rating} out of 5 stars`);
+                console.log("----------------------------");
+
+                submissionMessage.textContent = `Thank you, ${name}! Your ${rating}-star review has been received.`;
+                submissionMessage.classList.remove('hidden');
+
+                reviewForm.reset();
+
+                setTimeout(() => {
+                    console.log("Refreshing page now...");
+                    location.reload();
+                }, 2000);
+            };
+
+            reviewForm.addEventListener('submit', handleSubmitReview);
+            
+            // Initialize display on load
+            updateCartDisplay();
+        });
+    </script>
+</body>
+</html>
